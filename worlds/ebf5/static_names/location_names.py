@@ -17,9 +17,9 @@ EQUIPMENT_SHOP_ITEM_16 = "Equipment Shop Item 16"
 EQUIPMENT_SHOP_ITEM_17 = "Equipment Shop Item 17"
 EQUIPMENT_SHOP_ITEM_18 = "Equipment Shop Item 18"
 EQUIPMENT_SHOP_ITEM_19 = "Equipment Shop Item 19"
-EQUIPMENT_SHOP_ITEM_20 = "Equipment Shop Item 20"
-EQUIPMENT_SHOP_ITEM_21 = "Equipment Shop Item 21"
-EQUIPMENT_SHOP_ITEM_22 = "Equipment Shop Item 22"
+EQUIPMENT_SHOP_ITEM_20 = "Equipment Shop Item 20 (Seasonal)"
+EQUIPMENT_SHOP_ITEM_21 = "Equipment Shop Item 21 (Seasonal)"
+EQUIPMENT_SHOP_ITEM_22 = "Equipment Shop Item 22 (Seasonal)"
 
 # SNOWFLAKE
 CHEST_AFTER_SNOWFLAKE_LEFT = "Chest (After Snowflake - Left)"
