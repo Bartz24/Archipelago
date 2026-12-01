@@ -4,6 +4,7 @@ from BaseClasses import Region
 from rule_builder.rules import CanReachRegion, Has, Rule
 from worlds.ebf5.Locations import EBF5Location
 from worlds.ebf5.static_names import location_names
+from worlds.ebf5.static_names import item_names
 from worlds.ebf5 import Locations
 
 
@@ -2784,304 +2785,304 @@ region_data: Dict[str, EBF5RegionData] = {
 # One entry per authored connection. Two-way connections get both directions.
 connection_rules: Dict[Tuple[str, str], Rule] = {
     ('A2 Hope Harbor', 'A3 Wild Tropics'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('A3 Wild Tropics', 'A2 Hope Harbor'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('A4 Wild Tropics', 'A5 Hope Harbor'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('A5 Hope Harbor', 'A4 Wild Tropics'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('A7 Frozen Valley Water', 'A7 Frozen Valley E'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('A7 Frozen Valley E', 'A7 Frozen Valley Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('A7 Frozen Valley Water', 'A7 Frozen Valley SW'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('A7 Frozen Valley SW', 'A7 Frozen Valley Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('A8 Frozen Valley', 'B8 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('B8 Frozen Valley', 'A8 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('B2 Hope Harbor', 'B3 Wild Tropics'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('B3 Wild Tropics', 'B2 Hope Harbor'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('B3 Arcade Room', 'C3 Wild Tropics'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('C3 Wild Tropics', 'B3 Arcade Room'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('B3 Wild Tropics', 'B4 Wild Tropics'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('B4 Wild Tropics', 'B3 Wild Tropics'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('B5 Hope Harbor', 'B5 Hope Harbor Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('B5 Hope Harbor Water', 'B5 Hope Harbor'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('B6 Rainbow River', 'B6 Rainbow River Land'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('B6 Rainbow River Land', 'B6 Rainbow River'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('B8 Frozen Valley', 'B9 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('B9 Frozen Valley', 'B8 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('B9 Frozen Valley', 'C9 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('C9 Frozen Valley', 'B9 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('C2 Arcade Room', 'C2 Hope Harbor'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('C2 Hope Harbor', 'C2 Arcade Room'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('C2 Hope Harbor', 'D2 Hope Harbor W'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('D2 Hope Harbor W', 'C2 Hope Harbor'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('C3 Wild Tropics', 'C3 Dragon Armor Cave'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('C3 Dragon Armor Cave', 'C3 Wild Tropics'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     # Unlock once you get out of sphere 0
     ('C3 Wild Tropics', "C3 Indy's Cave"):
         CanReachRegion('D3 Hope Harbor'),
     ('C3 Wild Tropics', 'D3 Hope Harbor'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('D3 Hope Harbor', 'C3 Wild Tropics'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('C5 Hope Harbor', 'C5 Hope Harbor Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('C5 Hope Harbor Water', 'C5 Hope Harbor'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('C6 Rainbow River Land', 'C7 Frozen Valley'):
-        Has('Stone Head', 6),
+        Has(item_names.STONE_HEAD, 6),
     ('C7 Frozen Valley', 'C7 Frozen Valley Ice'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('C7 Frozen Valley Ice', 'C7 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('C8 Frozen Valley', 'C9 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('C9 Frozen Valley', 'C8 Frozen Valley'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('C9 Frozen Valley', 'C9 Frozen Valley Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('C9 Frozen Valley Water', 'C9 Frozen Valley'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D1 Forgotten Ruins', 'D1 Forgotten Ruins NW'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('D1 Forgotten Ruins NW', 'D1 Forgotten Ruins'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('D14 The Great Sea', 'D14 The Great Sea Island'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('D14 The Great Sea Island', 'D14 The Great Sea'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('D15 The Great Sea', 'D15 The Great Sea Island'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D15 The Great Sea Island', 'D15 The Great Sea'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D2 Deathly Hollows Start', 'D2 Deathly Hollows'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('D2 Hope Harbor E', 'E2 Mystic Woods W'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('E2 Mystic Woods W', 'D2 Hope Harbor E'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D2 Hope Harbor W', 'D2 Hope Harbor Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D2 Hope Harbor Water', 'D2 Hope Harbor W'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D2 Hope Harbor Water', 'D2 Hope Harbor E'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D2 Hope Harbor E', 'D2 Hope Harbor Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D4 Hope Harbor', 'D4 Hope Harbor Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D4 Hope Harbor Water', 'D4 Hope Harbor'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D4 Hope Harbor', "E4 No Man's Land NW"):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ("E4 No Man's Land NW", 'D4 Hope Harbor'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('D4 Hope Harbor Cave Chest', 'D4 Ice Cave'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('D4 Ice Cave', 'D4 Hope Harbor Cave Chest'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('D5 Hope Harbor', 'D5 Hope Harbor Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D5 Hope Harbor Water', 'D5 Hope Harbor'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D9 Redpine Town', 'D9 Redpine Town Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D9 Redpine Town Water', 'D9 Redpine Town'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D9 Redpine Town Water', 'D10 The Great Sea'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('D10 The Great Sea', 'D9 Redpine Town Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('E0 Crystal Caverns', 'D0 Crystal Caverns'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('D0 Crystal Caverns', 'E0 Crystal Caverns'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('E0 Freezeflame Dungeon', 'E1 Freezeflame Dungeon'):
         CanReachRegion('E1 Freezeflame Dungeon E') & CanReachRegion('E1 Freezeflame Dungeon W'),
     ('E1 Freezeflame Dungeon', 'E0 Freezeflame Dungeon'):
         CanReachRegion('E1 Freezeflame Dungeon E') & CanReachRegion('E1 Freezeflame Dungeon W'),
     ('E1 Forgotten Ruins NE', 'E1 Forgotten Ruins NW'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('E1 Forgotten Ruins NW', 'E1 Forgotten Ruins NE'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('E1 Forgotten Ruins S', 'D1 Forgotten Ruins'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('D1 Forgotten Ruins', 'E1 Forgotten Ruins S'):
-        Has('The Shovel'),
+        Has(item_names.THE_SHOVEL),
     ('E2 Mystic Woods E', 'E2 Mystic Woods W'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('E2 Mystic Woods W', 'E2 Mystic Woods E'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('E2 Mystic Woods E', 'F2 Mystic Woods'):
-        Has('Leafy Boots'),
+        Has(item_names.LEAFY_BOOTS),
     ('F2 Mystic Woods', 'E2 Mystic Woods E'):
-        Has('Leafy Boots'),
+        Has(item_names.LEAFY_BOOTS),
     ("E4 No Man's Land", "E4 No Man's Land Water"):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ("E4 No Man's Land Water", "E4 No Man's Land"):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ("E5 No Man's Land", "E5 No Man's Land Water"):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ("E5 No Man's Land Water", "E5 No Man's Land"):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('F0 Mystic Woods', 'F0 Mystic Woods W'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('F0 Mystic Woods W', 'F0 Mystic Woods'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('F0 Mystic Woods', 'G0 Mystic Woods'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('G0 Mystic Woods', 'F0 Mystic Woods'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('F2 Mystic Woods', 'G2 Mystic Woods'):
-        Has('Leafy Boots'),
+        Has(item_names.LEAFY_BOOTS),
     ('G2 Mystic Woods', 'F2 Mystic Woods'):
-        Has('Leafy Boots'),
+        Has(item_names.LEAFY_BOOTS),
     ("F5 No Man's Land", 'F6 Rainbow River NE'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('F6 Rainbow River NE', "F5 No Man's Land"):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('F9 Crystal Caverns', 'G9 Crystal Caverns'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G9 Crystal Caverns', 'F9 Crystal Caverns'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('F9 Redpine Town', 'F9 Crystal Caverns'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('F9 Crystal Caverns', 'F9 Redpine Town'):
-        Has('Spiked Boots'),
+        Has(item_names.SPIKED_BOOTS),
     ('G0 Mystic Woods', 'H0 Mystic Woods'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('H0 Mystic Woods', 'G0 Mystic Woods'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('G3 Iron Fortress', 'G4 Iron Fortress'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('G4 Iron Fortress', 'G3 Iron Fortress'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('G6 Rainbow River NE', 'G6 Rainbow River'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('G8 The Rapture', 'G7 The Rapture'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G7 The Rapture', 'G8 The Rapture'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G8 The Rapture SE', 'G8 The Rapture E Crystal'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G8 The Rapture SE Crystal', 'G9 The Rapture'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G9 The Rapture', 'G8 The Rapture SE Crystal'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G9 Crystal Caverns', 'H9 Crystal Caverns'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('H9 Crystal Caverns', 'G9 Crystal Caverns'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G9 The Rapture', 'G8 The Rapture'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('G8 The Rapture', 'G9 The Rapture'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('H2 Mystic Woods', 'I2 Mystic Woods'):
-        Has('Leafy Boots'),
+        Has(item_names.LEAFY_BOOTS),
     ('I2 Mystic Woods', 'H2 Mystic Woods'):
-        Has('Leafy Boots'),
+        Has(item_names.LEAFY_BOOTS),
     ("H5 No Man's Land", "I5 No Man's Land"):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ("I5 No Man's Land", "H5 No Man's Land"):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('H6 Rainbow River Water', 'H6 Rainbow River N'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('H6 Rainbow River N', 'H6 Rainbow River Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('I2 Mystic Woods', 'J2 Greenwood Village'):
-        Has('The Axe'),
+        Has(item_names.THE_AXE),
     ('J2 Greenwood Village', 'I2 Mystic Woods'):
-        Has('The Axe'),
+        Has(item_names.THE_AXE),
     ("I7 Zombie Hydra's Cave", 'I7 The Rapture'):
-        Has('The Candle'),
+        Has(item_names.THE_CANDLE),
     ('I7 The Rapture', "I7 Zombie Hydra's Cave"):
-        Has('The Candle'),
+        Has(item_names.THE_CANDLE),
     ('I8 The Beyond', 'I8 The Rapture'):
-        Has('Water Orb') & Has('Earth Orb') & Has('Fire Orb') & Has('Wind Orb'),
+        Has(item_names.WATER_ORB) & Has(item_names.EARTH_ORB) & Has(item_names.FIRE_ORB) & Has(item_names.WIND_ORB),
     ('I8 The Rapture', 'I8 The Beyond'):
-        Has('Water Orb') & Has('Earth Orb') & Has('Fire Orb') & Has('Wind Orb'),
+        Has(item_names.WATER_ORB) & Has(item_names.EARTH_ORB) & Has(item_names.FIRE_ORB) & Has(item_names.WIND_ORB),
     ('J0 Mystic Woods', 'J0 Mystic Woods E'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('J0 Mystic Woods E', 'J0 Mystic Woods'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('J0 Mystic Woods', 'J0 Mystic Woods House'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('J0 Mystic Woods House', 'J0 Mystic Woods'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('J5 Rainbow River', 'J5 Rainbow River SW Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('J5 Rainbow River SW Water', 'J5 Rainbow River'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('J5 Rainbow River', 'J5/K5 Rainbow River'):
-        Has('The Axe'),
+        Has(item_names.THE_AXE),
     ('J5/K5 Rainbow River', 'J5 Rainbow River'):
-        Has('The Axe'),
+        Has(item_names.THE_AXE),
     ('J5/K5 Rainbow River', 'K5 Rainbow River Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('K5 Rainbow River Water', 'J5/K5 Rainbow River'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('J6 Rainbow River Land', 'J5/K5 Rainbow River'):
-        Has('The Axe'),
+        Has(item_names.THE_AXE),
     ('J5/K5 Rainbow River', 'J6 Rainbow River Land'):
-        Has('The Axe'),
+        Has(item_names.THE_AXE),
     ('J6 Rainbow River S', 'J6 Rainbow River Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('J6 Rainbow River Water', 'J6 Rainbow River Land'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('J6 Rainbow River Land', 'J6 Rainbow River Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('K2 Arcade Room', 'K2 Greenwood Village'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('K2 Greenwood Village', 'K2 Arcade Room'):
-        Has('The Hammer'),
+        Has(item_names.THE_HAMMER),
     ('K5 Rainbow River', 'K5 Rainbow River N'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('K5 Rainbow River N', 'K5 Rainbow River'):
-        Has('The Stepladder'),
+        Has(item_names.THE_STEPLADDER),
     ('K5 Rainbow River', 'K5 Rainbow River SE'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('K5 Rainbow River SE', 'K5 Rainbow River'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('K5 Rainbow River SE', 'K5 Rainbow River SE Port'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('K5 Rainbow River SE Port', 'K5 Rainbow River SE'):
-        Has('The Big Hammer'),
+        Has(item_names.THE_BIG_HAMMER),
     ('K5 Rainbow River Water', 'K5 Rainbow River N'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('K5 Rainbow River Water', 'K5 Rainbow River SE Port'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('K5 Rainbow River SE Port', 'K5 Rainbow River Water'):
-        Has('The Raft'),
+        Has(item_names.THE_RAFT),
     ('K6 Rainbow River', 'K6 Rainbow River Water'):
-        Has('The Raft') & Has('The Big Hammer'),
+        Has(item_names.THE_RAFT) & Has(item_names.THE_BIG_HAMMER),
     ('K6 Rainbow River Water', 'K6 Rainbow River'):
-        Has('The Raft') & Has('The Big Hammer'),
+        Has(item_names.THE_RAFT) & Has(item_names.THE_BIG_HAMMER),
 }
 
 
