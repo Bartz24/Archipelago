@@ -1,9 +1,13 @@
 from __future__ import annotations
+
+from NetUtils import JSONMessagePart
 from .Items import item_data_table
 import dataclasses
 from typing import Any, Dict, Tuple
+from typing_extensions import override
 from BaseClasses import CollectionState
-from rule_builder.rules import CanReachRegion, False_, Has, Rule, True_
+from rule_builder.rules import CanReachRegion, False_, Has, NestedRule, Rule, True_
+from Utils import version_tuple
 
 @dataclasses.dataclass()
 class HasCategoryRule(Rule[Any], game="Final Fantasy 12 Open World"):
@@ -20,6 +24,10 @@ class HasCategoryRule(Rule[Any], game="Final Fantasy 12 Open World"):
             caching_enabled=getattr(world, "rule_caching_enabled", False),
         )
 
+    @override
+    def __str__(self) -> str:
+        return f"HasCategoryRule({self.category}, {self.count})"
+
     class Resolved(Rule.Resolved):
         category: str
         item_names: tuple[str, ...]
@@ -30,6 +38,21 @@ class HasCategoryRule(Rule[Any], game="Final Fantasy 12 Open World"):
 
         def item_dependencies(self) -> dict[str, set[int]]:
             return {item_name: {id(self)} for item_name in self.item_names}
+
+        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            messages: list[JSONMessagePart] = [{"text": "At Least "}]
+            if state is None:
+                messages.append({"type": "color", "color": "cyan", "text": str(self.count)})
+            else:
+                has = state.count_from_list(self.item_names, self.player)
+                if has >= self.count:
+                    messages.append({"type": "color", "color": "green", "text": f"{has}/{self.count}"})
+                else:
+                    messages.append({"type": "color", "color": "salmon", "text": f"{has}/{self.count}"})
+
+            messages.append({"type": "color", "color": "cyan", "text": f" {self.category}"})
+            messages.append({"text": " items"})
+            return messages
 
 @dataclasses.dataclass()
 class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
@@ -46,6 +69,10 @@ class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
             caching_enabled=getattr(world, "rule_caching_enabled", False),
         )
 
+    @override
+    def __str__(self) -> str:
+        return f"HasTraitRule({self.trait}, {self.count})"
+
     class Resolved(Rule.Resolved):
         trait: str
         item_names: tuple[str, ...]
@@ -57,69 +84,86 @@ class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
         def item_dependencies(self) -> dict[str, set[int]]:
             return {item_name: {id(self)} for item_name in self.item_names}
 
-@dataclasses.dataclass(init=False)
-class AtLeastRule(Rule[Any], game="Final Fantasy 12 Open World"):
-    count: int
-    children: tuple[Rule[Any], ...]
+        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            messages: list[JSONMessagePart] = [{"text": "At Least "}]
+            if state is None:
+                messages.append({"type": "color", "color": "cyan", "text": str(self.count)})
+            else:
+                has = state.count_from_list(self.item_names, self.player)
+                if has >= self.count:
+                    messages.append({"type": "color", "color": "green", "text": f"{has}/{self.count}"})
+                else:
+                    messages.append({"type": "color", "color": "salmon", "text": f"{has}/{self.count}"})
 
-    def __init__(self, count: int, *children: Rule[Any]):
-        super().__init__()
-        self.count = count
-        self.children = children
+            messages.append({"type": "color", "color": "cyan", "text": f" {self.trait}"})
+            messages.append({"text": " items"})
+            return messages
 
-    def _instantiate(self, world):
-        resolved_children = tuple(child.resolve(world) for child in self.children)
-        if self.count <= 0:
-            return True_().resolve(world)
-        if self.count > len(resolved_children):
-            return False_().resolve(world)
-        return self.Resolved(
-            self.count,
-            resolved_children,
-            player=world.player,
-            caching_enabled=getattr(world, "rule_caching_enabled", False),
-        )
-
-    class Resolved(Rule.Resolved):
+if version_tuple >= (0, 6, 8):
+    from rule_builder import AtLeast
+else:
+    # this can be cleaned up when you rebase onto 0.6.8, but I'm not doing that in this PR
+    @dataclasses.dataclass(init=False)
+    class AtLeast(NestedRule[Any], game="Final Fantasy 12 Open World"):
         count: int
-        children: tuple[Rule.Resolved, ...]
 
-        def _evaluate(self, state: CollectionState) -> bool:
-            found = 0
-            for child in self.children:
-                if child(state):
-                    found += 1
-                    if found >= self.count:
-                        return True
-            return False
+        def __init__(self, count: int, *children: Rule[Any]):
+            super().__init__(*children)
+            self.count = count
 
-        def item_dependencies(self) -> dict[str, set[int]]:
-            deps: dict[str, set[int]] = {}
-            for child in self.children:
-                for item_name, rules in child.item_dependencies().items():
-                    deps.setdefault(item_name, {id(self)}).update(rules)
-            return deps
+        def _instantiate(self, world):
+            resolved_children = tuple(child.resolve(world) for child in self.children)
+            if self.count <= 0:
+                return True_().resolve(world)
+            if self.count > len(resolved_children):
+                return False_().resolve(world)
+            return self.Resolved(
+                self.count,
+                resolved_children,
+                player=world.player,
+                caching_enabled=getattr(world, "rule_caching_enabled", False),
+            )
 
-        def region_dependencies(self) -> dict[str, set[int]]:
-            deps: dict[str, set[int]] = {}
-            for child in self.children:
-                for region_name, rules in child.region_dependencies().items():
-                    deps.setdefault(region_name, {id(self)}).update(rules)
-            return deps
+        class Resolved(Rule.Resolved):
+            count: int
+            children: tuple[Rule.Resolved, ...]
 
-        def location_dependencies(self) -> dict[str, set[int]]:
-            deps: dict[str, set[int]] = {}
-            for child in self.children:
-                for location_name, rules in child.location_dependencies().items():
-                    deps.setdefault(location_name, {id(self)}).update(rules)
-            return deps
+            def _evaluate(self, state: CollectionState) -> bool:
+                found = 0
+                for child in self.children:
+                    if child(state):
+                        found += 1
+                        if found >= self.count:
+                            return True
+                return False
 
-        def entrance_dependencies(self) -> dict[str, set[int]]:
-            deps: dict[str, set[int]] = {}
-            for child in self.children:
-                for entrance_name, rules in child.entrance_dependencies().items():
-                    deps.setdefault(entrance_name, {id(self)}).update(rules)
-            return deps
+            def item_dependencies(self) -> dict[str, set[int]]:
+                deps: dict[str, set[int]] = {}
+                for child in self.children:
+                    for item_name, rules in child.item_dependencies().items():
+                        deps.setdefault(item_name, {id(self)}).update(rules)
+                return deps
+
+            def region_dependencies(self) -> dict[str, set[int]]:
+                deps: dict[str, set[int]] = {}
+                for child in self.children:
+                    for region_name, rules in child.region_dependencies().items():
+                        deps.setdefault(region_name, {id(self)}).update(rules)
+                return deps
+
+            def location_dependencies(self) -> dict[str, set[int]]:
+                deps: dict[str, set[int]] = {}
+                for child in self.children:
+                    for location_name, rules in child.location_dependencies().items():
+                        deps.setdefault(location_name, {id(self)}).update(rules)
+                return deps
+
+            def entrance_dependencies(self) -> dict[str, set[int]]:
+                deps: dict[str, set[int]] = {}
+                for child in self.children:
+                    for entrance_name, rules in child.entrance_dependencies().items():
+                        deps.setdefault(entrance_name, {id(self)}).update(rules)
+                return deps
 
 from .Options import AdvChoco
 from rule_builder.options import OptionFilter
@@ -148,7 +192,7 @@ rule_data_list: list[Rule[Any]] = [
     CanReachRegion("Henne Mines"),  # Rule 21
     CanReachRegion("Sochen Cave Palace Middle"),  # Rule 22
     Has("Pinewood Chop", 28),  # Rule 23
-    (Has("Black Orb", 3) & (Has("Sword of Kings") | Has("Treaty-Blade")) & (AtLeastRule(2, Has("Dawn Shard"), Has("Goddess's Magicite"), Has("Manufacted Nethicite")))),  # Rule 24
+    (Has("Black Orb", 3) & (Has("Sword of Kings") | Has("Treaty-Blade")) & (AtLeast(2, Has("Dawn Shard"), Has("Goddess's Magicite"), Has("Manufacted Nethicite")))),  # Rule 24
     CanReachRegion("Dalmasca Estersand"),  # Rule 25
     CanReachRegion("Dalmasca Westersand"),  # Rule 26
     Has("Cactus Flower"),  # Rule 27
