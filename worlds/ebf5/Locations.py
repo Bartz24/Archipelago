@@ -341,7 +341,7 @@ chests = { # Chest locations aren't visibly obvious, so I've written comments wi
     create_chest_location(CHEST_IRON_FORTRESS_LOWER_ARROW_ROOM_ABDUL_CELL, "map58-chest2-item0"),                            # I4 - B10
     create_chest_location(CHEST_IRON_FORTRESS_LOWER_ARROW_ROOM_SECRET_STORAGE_LEFT, "map58-chest3-item0"),                   # I4 - O02
     create_chest_location(CHEST_IRON_FORTRESS_LOWER_ARROW_ROOM_SECRET_STORAGE_RIGHT, "map58-chest4-item0"),                  # I4 - P02
-    create_chest_location(CHEST_IRON_FORTRESS_UPPER_ARROW_ROOM, "map52-chest1-item0"),                                       # I3 - E06
+    create_chest_location(CHEST_IRON_FORTRESS_UPPER_ARROW_ROOM, "map54-chest3-item1"),                                      # I3 - E06
     #   MINESHAFT MAZE
     create_chest_location(CHEST_MINESHAFT_MAZE_UPPER_LIGHT_PUZZLE_ROOM, "map208-chest0-item0"),                              # I5(F04) | M2(I04) - O05
     create_chest_location(CHEST_MINESHAFT_MAZE_UPPER_LIGHT_PUZZLE_ROOM, "map208-chest0-item1"),                              # I5(F04) | M2(I04) - O05
@@ -536,9 +536,9 @@ chests = { # Chest locations aren't visibly obvious, so I've written comments wi
     create_chest_location(CHEST_THE_VOID_ROCKS_RIGHT, "map148-chest3-item2"),                                                # D8(R02) | J0 - L07
     # THE GREAT SEA
     create_chest_location(CHEST_THE_SEA_SECRET_ROOM_WAIT, "map301-chest0-item1"),                                            # lol - I04
-    create_chest_location(CHEST_THE_SEA_ARCADE_REWARD_0, "map301-chest0-item0"),                                             # sea arcade room - J05
-    create_chest_location(CHEST_THE_SEA_ARCADE_REWARD_1, "map301-chest0-item1"),                                             # sea arcade room - J05
-    create_chest_location(CHEST_THE_SEA_ARCADE_HIDDEN, "map301-chest1-item1"),                                               # sea arcade room - J05
+    create_chest_location(CHEST_THE_SEA_ARCADE_REWARD_0, "map320-chest0-item0"),                                             # sea arcade room - J05
+    create_chest_location(CHEST_THE_SEA_ARCADE_REWARD_1, "map320-chest0-item1"),                                             # sea arcade room - J05
+    create_chest_location(CHEST_THE_SEA_ARCADE_HIDDEN, "map320-chest1-item1"),                                               # sea arcade room - J05
     # DATA BUNKER
     create_chest_location(CHEST_DATA_BUNKER_UPPER_CABINET, "map315-chest5-item0", EBF5LocationCategory.SECRET),              # upper bunker - I03   TODO: Bartz: Leaving "secrets" here for now but may want to move it
     create_chest_location(CHEST_DATA_BUNKER_MIDDLE_SLIMES_REWARD_0, "map316-chest1-item0"),                                  # middle bunker - B04
@@ -590,3 +590,5 @@ def build_location_name_to_id_table():
         location_name_to_id[location_datas[i].game_id] = location_datas[i].id
     
     return location_name_to_id
+
+location_table = build_location_name_to_id_table()
