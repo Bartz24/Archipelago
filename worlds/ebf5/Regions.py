@@ -58,6 +58,8 @@ region_data: Dict[str, EBF5RegionData] = {
     'A1 Grand Gallery': EBF5RegionData(
         [
             location_names.CHEST_GRAND_GALLERY_LEFT_MAZE_LEFT,
+            # Technically a different screen, but reachable from A1
+            location_names.CHEST_WILD_TROPICS_MARKET_BEHIND_HIGHER_PATH,
         ],
         [
             'A1 Grand Gallery E',
@@ -70,14 +72,21 @@ region_data: Dict[str, EBF5RegionData] = {
         None,
     ),
     'A2 Hope Harbor': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_WILD_TROPICS_MARKET_BEHIND_DIRT,
+            location_names.CHEST_WILD_TROPICS_MARKET_BEHIND_ENEMY,
+            location_names.CHEST_WILD_TROPICS_MARKET_BEHIND_FOOD_SHOP,
+        ],
         [
             'A3 Wild Tropics',
             'B2 Hope Harbor',
         ],
     ),
     'A3 Wild Tropics': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_WILD_TROPICS_FARM_BLOCK_ENEMY,
+            location_names.CHEST_WILD_TROPICS_FARM_BLOCK_PUZZLE,
+        ],
         [
             'A2 Hope Harbor',
             'A4 Wild Tropics',
@@ -93,7 +102,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'A5 Hope Harbor': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_OUTSIDE_JERRYS_HOUSE_PUZZLE,
+        ],
         [
             'A4 Wild Tropics',
             "A5 Jerry's House",
@@ -113,13 +124,17 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'A6 Frozen Valley': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_A6_ABOVE_ICE,
+        ],
         [
             'A7 Frozen Valley E',
         ],
     ),
     'A7 Frozen Valley E': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_A7_BOTTOM_RIGHT_HIDDEN,
+        ],
         [
             'A6 Frozen Valley',
             'A7 Frozen Valley Water',
@@ -141,13 +156,17 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'A8 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_SPACE_ARCADE_LEFT,
+        ],
         [
             'A8 Hidden Passage',
         ],
     ),
     'A8 Frozen Valley': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_A8_ABOVE_ICE,
+        ],
         [
             'A7 Frozen Valley SW',
             'A8 Hidden Passage',
@@ -156,13 +175,17 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'A8 Hidden Passage': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_UNDERGROUND_BOTTOM,
+        ],
         [
             'A8 Arcade Room',
         ],
     ),
     'A9 Frozen Valley': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_A9_BEHIND_MAMMOTH,
+        ],
         [
             'A8 Frozen Valley',
             'B9 Frozen Valley',
@@ -207,7 +230,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'B2 Glitch Area': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_GLITCH_B2_BEHIND_BAT,
+            location_names.CHEST_GLITCH_B2_BEHIND_BOULDER,
+        ],
         None,
     ),
     'B2 Hope Harbor': EBF5RegionData(
@@ -221,19 +247,27 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'B3 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_PHOENIX_ARCADE_BOTTOM_LEFT_0,
+            location_names.CHEST_PHOENIX_ARCADE_BOTTOM_LEFT_2,
+        ],
         [
             'C3 Wild Tropics',
         ],
     ),
     'B3 Deathly Hollows': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DEATHLY_HOLLOWS_LEFT_ROOM_PUZZLE,
+        ],
         [
             'C3 Deathly Hollows',
         ],
     ),
     'B3 Wild Tropics': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_WILD_TROPICS_MIDDLE_AREA_RIGHT_ENTRANCE_CHEST_RIGHT,
+            location_names.CHEST_WILD_TROPICS_MIDDLE_AREA_SECRET_BUSH,
+        ],
         [
             'A3 Wild Tropics',
             'B2 Hope Harbor',
@@ -242,7 +276,12 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'B4 Deathly Hollows': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DEATHLY_HOLLOWS_TELPERION_REWARD_BOTTOM,
+            location_names.CHEST_DEATHLY_HOLLOWS_TELPERION_REWARD_LOWER_LEFT,
+            location_names.CHEST_DEATHLY_HOLLOWS_TELPERION_REWARD_TOP,
+            location_names.CHEST_DEATHLY_HOLLOWS_TELPERION_ROOM_RIGHT,
+        ],
         [
             'C3 Deathly Hollows',
         ],
@@ -286,7 +325,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'B6 Rainbow River': EBF5RegionData(
-        [],
+        [
+            # Technically a different screen, but reachable from B6
+            location_names.CHEST_FROZEN_VALLEY_A6_RIGHT,
+        ],
         [
             'B5 Hope Harbor Water',
             'B6 Rainbow River Land',
@@ -302,6 +344,8 @@ region_data: Dict[str, EBF5RegionData] = {
     ),
     'B7 Frozen Valley': EBF5RegionData(
         [
+            location_names.CHEST_FROZEN_VALLEY_B7_BELOW_ICE,
+            # Technically a different screen, but reachable from B7
             location_names.CHEST_RAINBOW_RIVER_STREAM_1_FROM_VALLEY,
         ],
         [
@@ -310,7 +354,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'B8 Frozen Valley': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_B8_BLOCK_PUZZLE,
+            location_names.CHEST_FROZEN_VALLEY_B8_TOP,
+        ],
         [
             'A8 Frozen Valley',
             'B7 Frozen Valley',
@@ -319,7 +366,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'B9 Frozen Valley': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_B9_SPIKED_BOOTS,
+        ],
         [
             'A9 Frozen Valley',
             'B8 Frozen Valley',
@@ -328,7 +377,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'B9 Glitch Area': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_GLITCH_B9_BEHIND_DRAGON,
+            location_names.CHEST_GLITCH_B9_FREE,
+        ],
         None,
     ),
     'C0 40 Medals Room': EBF5RegionData(
@@ -375,6 +427,7 @@ region_data: Dict[str, EBF5RegionData] = {
     ),
     'C1 Grand Gallery W': EBF5RegionData(
         [
+            # Technically a different screen, but reachable from C1
             location_names.CHEST_GRAND_GALLERY_ENTRANCE,
             location_names.CHEST_GRAND_GALLERY_RIGHT_MAZE_BEHIND_ENEMY_LEFT,
         ],
@@ -397,20 +450,42 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C13 Data Bunker': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DATA_BUNKER_LOWER_EBF1AND2_REWARD,
+            location_names.CHEST_DATA_BUNKER_LOWER_EBF3AND4_REWARD,
+        ],
         [
             'C14 Data Bunker',
         ],
     ),
     'C14 Data Bunker': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DATA_BUNKER_MIDDLE_BEES_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_BEES_REWARD_1,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_CLAYS_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_CLAYS_REWARD_1,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_CRYSTALS_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_CRYSTALS_REWARD_1,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_FLOWERS_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_FLOWERS_REWARD_2,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_SLIMES_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_SLIMES_REWARD_2,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_SLINGERS_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_SLINGERS_REWARD_2,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_TREES_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_TREES_REWARD_1,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_TURTLES_REWARD_0,
+            location_names.CHEST_DATA_BUNKER_MIDDLE_TURTLES_REWARD_2,
+        ],
         [
             'C13 Data Bunker',
             'C15 Data Bunker',
         ],
     ),
     'C15 Data Bunker': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DATA_BUNKER_UPPER_CABINET,
+        ],
         [
             'C14 Data Bunker',
         ],
@@ -423,7 +498,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C2 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_HOPE_HARBOR_ARCADE_BOTTOM_LEFT,
+            location_names.CHEST_HOPE_HARBOR_ARCADE_LEFT_0,
+            location_names.CHEST_HOPE_HARBOR_ARCADE_LEFT_1,
+        ],
         [
             'C2 Hope Harbor',
         ],
@@ -435,7 +514,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C2 Deathly Hollows': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DEATHLY_HOLLOWS_TOP_ROOM_PUZZLE,
+        ],
         [
             'C3 Deathly Hollows',
         ],
@@ -455,7 +536,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C2 Hope Harbor': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_WILD_TROPICS_OUTSIDE_KITCHEN_HIDDEN,
+        ],
         [
             'B2 Hope Harbor',
             'C1 Grand Gallery W',
@@ -487,13 +570,18 @@ region_data: Dict[str, EBF5RegionData] = {
     'C3 Dragon Armor Cave': EBF5RegionData(
         [
             location_names.CHEST_DRAGON_ARMOR_CAVE_BEHIND_ENEMY_LEFT,
+            location_names.CHEST_DRAGON_ARMOR_CAVE_BEHIND_ENEMY_RIGHT,
+            location_names.CHEST_DRAGON_ARMOR_CAVE_CENTER,
         ],
         [
             'C3 Wild Tropics',
         ],
     ),
     "C3 Indy's Cave": EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_INDYS_CAVE_BLOCK_PUZZLE_BOTTOM,
+            location_names.CHEST_INDYS_CAVE_BLOCK_PUZZLE_TOP,
+        ],
         None,
     ),
     'C3 Wild Tropics': EBF5RegionData(
@@ -508,7 +596,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C4 Deathly Hollows': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DEATHLY_HOLLOWS_BOTTOM_ROOM_SPIKES,
+        ],
         [
             'C3 Deathly Hollows',
         ],
@@ -563,7 +653,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C6 Rainbow River Land': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAINBOW_RIVER_STREAM_2_ENEMY,
+            location_names.CHEST_RAINBOW_RIVER_STREAM_2_SECRET,
+        ],
         [
             'B6 Rainbow River Land',
             'C6 Rainbow River',
@@ -579,14 +672,19 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C7 Frozen Valley Ice': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_C7_TOP_LEFT,
+        ],
         [
             'C6 Rainbow River Land',
             'C7 Frozen Valley',
         ],
     ),
     'C8 Frozen Valley': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_C8_BOTTOM_LEFT_HIDDEN,
+            location_names.CHEST_FROZEN_VALLEY_C8_TENT,
+        ],
         [
             'B8 Frozen Valley',
             'C7 Frozen Valley',
@@ -602,7 +700,12 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'C9 Frozen Valley Water': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FROZEN_VALLEY_C9_POSEIDON_REWARD_1,
+            location_names.CHEST_FROZEN_VALLEY_C9_POSEIDON_REWARD_2,
+            location_names.CHEST_FROZEN_VALLEY_C9_POSEIDON_REWARD_3,
+            location_names.CHEST_FROZEN_VALLEY_C9_POSEIDON_REWARD_4,
+        ],
         [
             'C9 Frozen Valley',
             'D9 Redpine Town Water',
@@ -616,20 +719,33 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'D0 Forgotten Ruins': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FORGOTTEN_RUINS_FLOWER_ROOM_CODE_1,
+            location_names.CHEST_FORGOTTEN_RUINS_FLOWER_ROOM_CODE_2,
+            location_names.CHEST_FORGOTTEN_RUINS_FLOWER_ROOM_CODE_4,
+            location_names.CHEST_FORGOTTEN_RUINS_FLOWER_ROOM_TOP_LEFT,
+            location_names.CHEST_FORGOTTEN_RUINS_FLOWER_ROOM_WINGED_BOOTS,
+        ],
         [
             'D1 Forgotten Ruins NW',
             'E0 Forgotten Ruins W',
         ],
     ),
     'D1 Crystal Caverns': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_CRYSTAL_CAVERNS_VULCAN_REWARD_LOWER_0,
+            location_names.CHEST_CRYSTAL_CAVERNS_VULCAN_REWARD_UPPER_0,
+            location_names.CHEST_CRYSTAL_CAVERNS_VULCAN_REWARD_UPPER_1,
+            location_names.CHEST_CRYSTAL_CAVERNS_VULCAN_ROOM_SECRET_ENTRANCE,
+        ],
         [
             'D0 Crystal Caverns',
         ],
     ),
     'D1 Forgotten Ruins': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FORGOTTEN_RUINS_ENTRANCE_TOP,
+        ],
         [
             'D1 Forgotten Ruins NW',
             'D2 Hope Harbor E',
@@ -681,7 +797,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'D14 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_THE_SEA_ARCADE_HIDDEN,
+            location_names.CHEST_THE_SEA_ARCADE_REWARD_0,
+            location_names.CHEST_THE_SEA_ARCADE_REWARD_1,
+        ],
         [
             'D14 The Great Sea Island',
         ],
@@ -717,7 +837,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'D2 Deathly Hollows': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DEATHLY_HOLLOWS_ENTRANCE_CENTER_HIDDEN,
+        ],
         [
             'C3 Deathly Hollows',
         ],
@@ -739,7 +861,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'D2 Hope Harbor E': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_HOPE_HARBOR_AFTER_LAURELIN_MIDDLE,
+            location_names.CHEST_HOPE_HARBOR_AFTER_LAURELIN_RIGHT,
+        ],
         [
             'D1 Forgotten Ruins',
             'D2 Deathly Hollows Start',
@@ -765,7 +890,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'D3 Deathly Hollows': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_DEATHLY_HOLLOWS_RIGHT_ROOM_LEFT_CODE,
+            location_names.CHEST_DEATHLY_HOLLOWS_RIGHT_ROOM_RIGHT_CODE,
+        ],
         [
             'C3 Deathly Hollows',
         ],
@@ -893,13 +1021,20 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'D7 The Void': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_THE_VOID_REWARD_LEFT,
+            location_names.CHEST_THE_VOID_REWARD_RIGHT,
+            location_names.CHEST_THE_VOID_ROCKS_RIGHT,
+        ],
         [
             'D8 The Void',
         ],
     ),
     'D8 Equipment Shop': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_REDPINE_EQUIP_SHOP_BEHIND_LEFT_COUNTER,
+            location_names.CHEST_REDPINE_EQUIP_SHOP_BEHIND_RIGHT_COUNTER,
+        ],
         [
             'D8 Redpine Town',
         ],
@@ -937,28 +1072,40 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'E0 Crystal Caverns': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_CRYSTAL_CAVERNS_LEFT_2_BOTTOM_HIDDEN,
+            location_names.CHEST_CRYSTAL_CAVERNS_LEFT_2_PUZZLE_REWARD_LEFT,
+        ],
         [
             'D0 Crystal Caverns',
             'E9 Crystal Caverns',
         ],
     ),
     'E0 Forgotten Ruins E': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FORGOTTEN_RUINS_TEMPLE_ENTRANCE_TOP_HIDDEN,
+        ],
         [
             'E0 Forgotten Temple',
             'E1 Forgotten Ruins NE',
         ],
     ),
     'E0 Forgotten Ruins W': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FORGOTTEN_RUINS_TEMPLE_ENTRANCE_TOP_LEFT,
+        ],
         [
             'D0 Forgotten Ruins',
             'E1 Forgotten Ruins NW',
         ],
     ),
     'E0 Forgotten Temple': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_FORGOTTEN_RUINS_TEMPLE_BOTTOM_LEFT_LOCKED,
+            location_names.CHEST_FORGOTTEN_RUINS_TEMPLE_BOTTOM_RIGHT_LOCKED,
+            location_names.CHEST_FORGOTTEN_RUINS_TEMPLE_TOP_LEFT_LOCKED,
+            location_names.CHEST_FORGOTTEN_RUINS_TEMPLE_TOP_RIGHT_LOCKED,
+        ],
         [
             'E0 Forgotten Ruins E',
             'E1 Secret World',
@@ -978,6 +1125,7 @@ region_data: Dict[str, EBF5RegionData] = {
     'E0 Secret World': EBF5RegionData(
         [
             location_names.CHEST_AFTER_SNOWFLAKE_LEFT,
+            location_names.CHEST_AFTER_SNOWFLAKE_RIGHT,
         ],
         [
             'E1 Secret World',
@@ -1031,7 +1179,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'E11 The Great Sea': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_THE_SEA_SECRET_ROOM_WAIT,
+        ],
         [
             'E12 The Great Sea',
         ],
@@ -1052,13 +1202,22 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'E14 Battle Arena': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_BATTLE_ARENA_ANNA_REWARD,
+            location_names.CHEST_BATTLE_ARENA_LANCE_REWARD,
+            location_names.CHEST_BATTLE_ARENA_MATT_REWARD,
+            location_names.CHEST_BATTLE_ARENA_NATALIE_REWARD,
+            location_names.CHEST_BATTLE_ARENA_NOLEGS_REWARD,
+        ],
         [
             'E15 Battle Arena',
         ],
     ),
     'E15 Battle Arena': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_BATTLE_ARENA_ENTRANCE_LEFT_REWARD,
+            location_names.CHEST_BATTLE_ARENA_ENTRANCE_RIGHT_REWARD,
+        ],
         [
             'E14 Battle Arena',
         ],
@@ -1090,7 +1249,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'E2 Mystic Woods W': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_E2_ABOVE_LAURELIN,
+        ],
         [
             'D2 Hope Harbor E',
             'E2 Mystic Woods E',
@@ -1217,7 +1378,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'E7 Mausoleum': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_REDPINE_MAUSOLEUM_BOTTOM_LEFT,
+        ],
         [
             'E7 Basement',
             'E7 Redpine Town',
@@ -1234,7 +1397,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'E8 Redpine Town': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_REDPINE_LOWER_GRAVEYARD_TOP_RIGHT,
+        ],
         [
             'D8 Redpine Town',
             'E7 Redpine Town',
@@ -1243,14 +1408,18 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'E9 Crystal Caverns': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_CRYSTAL_CAVERNS_LEFT_1_PUZZLE_REWARD_RIGHT,
+        ],
         [
             'E0 Crystal Caverns',
             'F9 Crystal Caverns',
         ],
     ),
     'E9 Redpine Town': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_REDPINE_ROKUS_HOUSE_BOTTOM_RIGHT,
+        ],
         [
             'D9 Redpine Town',
             'E8 Redpine Town',
@@ -1258,28 +1427,37 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'F0 Inside The Tree': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_LEFT_TREE_UPPER_HIDDEN_LEFT,
+            location_names.CHEST_MYSTIC_WOODS_LEFT_TREE_UPPER_HIDDEN_RIGHT,
+        ],
         [
             'F0 Mystic Woods W',
             'F1 Inside The Tree',
         ],
     ),
     'F0 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_F0_TOP_RIGHT_HIDDEN,
+        ],
         [
             'F0 Mystic Woods W',
             'G0 Mystic Woods',
         ],
     ),
     'F0 Mystic Woods W': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_F0_STEPLADDER,
+        ],
         [
             'F0 Inside The Tree',
             'F0 Mystic Woods',
         ],
     ),
     'F1 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_ARCADE_REWARD_CHEST,
+        ],
         [
             'F1 Mystic Woods',
         ],
@@ -1298,7 +1476,9 @@ region_data: Dict[str, EBF5RegionData] = {
         None,
     ),
     'F1 Inside The Tree': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_LEFT_TREE_LOWER_SPIKES,
+        ],
         [
             'F0 Inside The Tree',
             'F1 Mystic Woods',
@@ -1311,7 +1491,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'F1 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_F1_PUZZLE_RIGHT,
+            location_names.CHEST_MYSTIC_WOODS_F1_SECRET_CODE,
+        ],
         [
             'F1 Arcade Room',
             'F1 Hidden Passage',
@@ -1337,7 +1520,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'F2 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_F2_TOP_RIGHT,
+        ],
         [
             'E2 Mystic Woods E',
             'F1 Mystic Woods',
@@ -1437,7 +1622,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'F7 Redpine Town': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_REDPINE_OUTSIDE_MATERIAL_SHOP_TOP_RIGHT_HIDDEN,
+        ],
         [
             'E7 Redpine Town',
             'F7 Material Shop',
@@ -1446,7 +1633,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'F7 Stable': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_REDPINE_STABLE_BLOCK_PUZZLE,
+        ],
         None,
     ),
     'F8 Mineshaft Maze': EBF5RegionData(
@@ -1466,13 +1655,18 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'F9 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_REDPINE_ARCADE_LEFT,
+            location_names.CHEST_REDPINE_ARCADE_RIGHT,
+        ],
         [
             'F9 Redpine Town',
         ],
     ),
     'F9 Crystal Caverns': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_CRYSTAL_CAVERNS_CENTER_TOP_MIDDLE,
+        ],
         [
             'E9 Crystal Caverns',
             'F9 Redpine Town',
@@ -1496,7 +1690,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'G0 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_G0_LEFT,
+            location_names.CHEST_MYSTIC_WOODS_G0_TOP_HIDDEN,
+        ],
         [
             'F0 Mystic Woods',
             'H0 Mystic Woods',
@@ -1509,7 +1706,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'G1 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_G1_TOP_HIDDEN,
+        ],
         [
             'F1 Mystic Woods',
             'G2 Mystic Woods',
@@ -1525,7 +1724,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'G2 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_G2_SLIME,
+        ],
         [
             'F2 Mystic Woods',
             'G1 Mystic Woods',
@@ -1536,7 +1737,6 @@ region_data: Dict[str, EBF5RegionData] = {
         [
             location_names.CHEST_IRON_FORTRESS_MIDBOSS_ROOM_BEHIND_ENEMY,
             location_names.CHEST_IRON_FORTRESS_MIDBOSS_ROOM_BEHIND_LANCE,
-            location_names.CHEST_IRON_FORTRESS_UPPER_ARROW_ROOM,
         ],
         [
             'F3 Iron Fortress',
@@ -1574,7 +1774,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'G5 Glitch Area': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_GLITCH_G5_BEHIND_CAT,
+        ],
         None,
     ),
     'G5 Mineshaft Maze': EBF5RegionData(
@@ -1677,7 +1879,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'G8 The Rapture SE': EBF5RegionData(
-        [],
+        [
+            # Technically a different screen, but reachable from G8
+            location_names.CHEST_RAPTURE_G7_BIG_HAMMER,
+        ],
         [
             'G8 The Rapture E Crystal',
             'G9 The Rapture',
@@ -1690,7 +1895,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'G9 Crystal Caverns': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_CRYSTAL_CAVERNS_RIGHT_1_TOP_MIDDLE_RIGHT,
+        ],
         [
             'F9 Crystal Caverns',
             'H9 Crystal Caverns',
@@ -1703,7 +1910,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'G9 The Rapture': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAPTURE_G9_CLOUD_CHEST,
+            location_names.CHEST_RAPTURE_G9_LEVER_CHEST,
+        ],
         [
             'F9 Redpine Town E',
             'G8 The Rapture',
@@ -1713,7 +1923,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'H0 Material Shop': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_SHOP_BED,
+        ],
         [
             'H0 Mystic Woods',
             'H1 Inside The Tree',
@@ -1741,7 +1953,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'H1 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_H1_PUZZLE,
+        ],
         [
             'H1 Inside The Tree',
             'H2 Mystic Woods',
@@ -1749,7 +1963,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'H2 Glitch Area': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_GLITCH_H2_BEHIND_BUSH,
+        ],
         None,
     ),
     'H2 Mineshaft Maze': EBF5RegionData(
@@ -1762,7 +1978,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'H2 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_H2_SQUID,
+        ],
         [
             'G2 Mystic Woods',
             'H1 Mystic Woods',
@@ -1866,7 +2084,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'H7 The Rapture': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAPTURE_H7_CENTER_CHEST,
+        ],
         [
             'G7 The Rapture',
             'H9 The Rapture',
@@ -1880,14 +2100,19 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'H8 The Rapture': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAPTURE_H8_BOTTOM_LEFT,
+            location_names.CHEST_RAPTURE_H8_TOP_SECRET,
+        ],
         [
             'G8 The Rapture',
             'I8 The Rapture',
         ],
     ),
     'H9 Crystal Caverns': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_CRYSTAL_CAVERNS_RIGHT_2_TOP_MIDDLE,
+        ],
         [
             'G9 Crystal Caverns',
             'I9 Crystal Caverns',
@@ -1901,7 +2126,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'H9 The Rapture': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAPTURE_H9_CLOUD_CHEST,
+            # Technically a different screen, but reachable from H9
+            location_names.CHEST_RAPTURE_I9_BEHIND_BLUE_CREEP,
+        ],
         [
             'G9 The Rapture',
         ],
@@ -1928,7 +2157,10 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'I1 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_I1_TOP_HIDDEN,
+            location_names.CHEST_MYSTIC_WOODS_I1_TOP_LEFT_2,
+        ],
         [
             'I1 Inside The Tree',
             'I2 Mystic Woods',
@@ -1954,7 +2186,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'I2 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_I2_TOP_RIGHT,
+        ],
         [
             'H2 Mystic Woods',
             'I1 Mystic Woods',
@@ -1962,7 +2196,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'I3 Iron Fortress': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_IRON_FORTRESS_UPPER_ARROW_ROOM,
+        ],
         [
             'I4 Iron Fortress',
         ],
@@ -2039,7 +2275,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'I7 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAPTURE_ARCADE_REWARD_LEFT_0,
+            location_names.CHEST_RAPTURE_ARCADE_REWARD_LEFT_1,
+            location_names.CHEST_RAPTURE_ARCADE_REWARD_RIGHT,
+        ],
         [
             "I7 Zombie Hydra's Cave",
         ],
@@ -2052,7 +2292,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'I7 The Rapture': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAPTURE_I7_TOP_LEFT,
+        ],
         [
             "I7 Zombie Hydra's Cave",
             'I8 The Rapture',
@@ -2060,7 +2302,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     "I7 Zombie Hydra's Cave": EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAPTURE_BONE_HYDRA_CAVE_LIGHTS,
+        ],
         [
             'I7 Arcade Room',
             'I7 The Rapture',
@@ -2090,7 +2334,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'I9 Crystal Caverns': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_CRYSTAL_CAVERNS_ICE_HYDRA_REWARD_RIGHT_MIDDLE,
+            location_names.CHEST_CRYSTAL_CAVERNS_ICE_HYDRA_REWARD_TOP,
+            location_names.CHEST_CRYSTAL_CAVERNS_ICE_HYDRA_ROOM_TOP_HIDDEN,
+        ],
         [
             'H9 Crystal Caverns',
         ],
@@ -2121,7 +2369,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'J0 Mystic Woods': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_J0_BOTTOM_LEFT,
+        ],
         [
             'I0 Mystic Woods',
             'J0 Mystic Woods E',
@@ -2129,7 +2379,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'J0 Mystic Woods E': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_MYSTIC_WOODS_J0_LEAFY_BOOTS,
+        ],
         [
             'J0 Mystic Woods',
         ],
@@ -2314,7 +2566,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'J7 Lava Lake': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_LAVA_LAKE_J7_CANDLE,
+            # Technically a different screen, but reachable from J7
+            location_names.CHEST_LAVA_LAKE_K7_FROM_TOP,
+        ],
         [
             'I7 The Rapture',
             'J6 Rainbow River S',
@@ -2337,7 +2593,7 @@ region_data: Dict[str, EBF5RegionData] = {
     ),
     'J8 Lava Lake': EBF5RegionData(
         [
-            location_names.EQUIPMENT_SHOP_ITEM_1,
+            location_names.CHEST_LAVA_LAKE_J8_TOP_HIDDEN,
         ],
         [
             'I8 The Rapture',
@@ -2362,7 +2618,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'J9 Lava Lake': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_LAVA_LAKE_J9_TILE_PUZZLE,
+        ],
         [
             'I9 The Rapture',
             'J8 Lava Lake',
@@ -2460,7 +2718,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'K3 Equipment Shop': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_GREENWOOD_VILLAGE_EQUIPMENT_SHOP_LEFT_DRAWER,
+            location_names.CHEST_GREENWOOD_VILLAGE_EQUIPMENT_SHOP_RIGHT_DRAWER,
+            location_names.CHEST_GREENWOOD_VILLAGE_EQUIPMENT_SHOP_SECRET_ROOM,
+        ],
         [
             'K3 Greenwood Village',
         ],
@@ -2485,7 +2747,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     "K3 Randy's House": EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_GREENWOOD_VILLAGE_RANDYS_HOUSE_DRAWER,
+        ],
         [
             'K3 Greenwood Village',
         ],
@@ -2528,7 +2792,9 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'K5 Arcade Room': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_RAINBOW_RIVER_ARCADE_REWARD_LEFT,
+        ],
         [
             'K5 Rainbow River',
         ],
@@ -2584,7 +2850,11 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'K5 Temple of Trials': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_TEMPLE_OF_TRIALS_GOD_REWARD_LEFT,
+            location_names.CHEST_TEMPLE_OF_TRIALS_GOD_REWARD_RIGHT_0,
+            location_names.CHEST_TEMPLE_OF_TRIALS_GOD_REWARD_RIGHT_2,
+        ],
         [
             'K6 Temple of Trials',
         ],
@@ -2636,14 +2906,21 @@ region_data: Dict[str, EBF5RegionData] = {
         ],
     ),
     'K7 Temple of Trials': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_TEMPLE_OF_TRIALS_ANNABELLE_REWARD,
+            location_names.CHEST_TEMPLE_OF_TRIALS_LANCELOT_REWARD,
+            location_names.CHEST_TEMPLE_OF_TRIALS_MATTEUS_REWARD,
+            location_names.CHEST_TEMPLE_OF_TRIALS_NATALIA_REWARD,
+        ],
         [
             'K6 Temple of Trials',
             'K7 Lava Lake',
         ],
     ),
     'K8 Lava Lake': EBF5RegionData(
-        [],
+        [
+            location_names.CHEST_LAVA_LAKE_K8_RIGHT,
+        ],
         [
             'J8 Lava Lake',
             'K7 Lava Lake',
@@ -2845,6 +3122,7 @@ connection_rules: Dict[Tuple[str, str], Rule] = {
     ('C3 Dragon Armor Cave', 'C3 Wild Tropics'):
         Has(item_names.THE_HAMMER),
     # Unlock once you get out of sphere 0
+    # TODO: Change the logic to be more robust, but this generally makes it so you can afford all the crafting items
     ('C3 Wild Tropics', "C3 Indy's Cave"):
         CanReachRegion('D3 Hope Harbor'),
     ('C3 Wild Tropics', 'D3 Hope Harbor'):
@@ -3085,18 +3363,20 @@ connection_rules: Dict[Tuple[str, str], Rule] = {
         Has(item_names.THE_RAFT) & Has(item_names.THE_BIG_HAMMER),
 }
 
-
 location_rules: Dict[str, Rule] = {
-    # Add other rules here like quest NPCs
+    # Add other rules here like quest NPCs or items to get to specific chests
 }
-
 
 def location_table() -> Dict[str, object]:
     table: Dict[str, object] = {}
-    for group in ("shop_items", "chests", "secrets", "pickups"):
-        table.update(getattr(Locations, group, None) or {})
+    for group in (Locations.shop_items, 
+                  Locations.chests, 
+                  Locations.secrets, 
+                  Locations.pedestals, 
+                  Locations.pickups):
+        for location in group:
+            table[location.display_name] = location
     return table
-
 
 def create_regions(world) -> None:
     table = location_table()
@@ -3118,7 +3398,6 @@ def create_regions(world) -> None:
         for target in data.region_exits or []:
             world.create_entrance(region, regions[target],
                                   connection_rules.get((name, target)))
-
 
 def set_rules(world) -> None:
     for location_name, rule in location_rules.items():
