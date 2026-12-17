@@ -117,7 +117,7 @@ class FF12OpenWorldWorld(World):
                              if data.classification & ItemClassification.progression and
                              "Ignore" not in data.traits and
                              name != "Writ of Transit"]
-        if self.options.bahamut_unlock == "random_location":
+        if self.options.bahamut_unlock in ["random_location", "max_sphere"]:
             progression_items.append("Writ of Transit")
 
         for name in progression_items:
@@ -140,7 +140,7 @@ class FF12OpenWorldWorld(World):
                           if location.name not in event_data_table.keys()])
 
         filler_count = non_events - len(item_pool)
-        if self.options.bahamut_unlock != "random_location":
+        if self.options.bahamut_unlock not in ["random_location", "max_sphere"]:
             filler_count -= 1
 
         # Add filler items to the pool
@@ -571,6 +571,36 @@ class FF12OpenWorldWorld(World):
                 self.options.allow_seitengrat = options["allow_seitengrat"]
                 self.options.allow_advanced_chocobo_routes = options.get("allow_advanced_chocobo_routes", 1)
                 self.options.bahamut_unlock = options["bahamut_unlock"]
+
+
+    def post_fill(self):
+        if self.options.bahamut_unlock == "max_sphere":
+            from Fill import swap_location_item
+
+            writ = next((i for i in self.multiworld.itempool if i.player == self.player and i.name == "Writ of Transit"), None)
+            if writ is None:
+                raise RuntimeError("Writ of Transit not found in item pool")
+            writ_loc = writ.location
+            if writ_loc is None:
+                # I can't see someone setting goal to max_sphere and then using start_inventory_from_pool on it, but just in case...
+                return
+
+            all_state = self.multiworld.get_all_state()
+
+            def is_valid_candidate(loc: Location) -> bool:
+                if loc.is_event or loc.advancement or loc.locked:
+                    return False
+                return loc.can_fill(all_state, writ)
+
+            for sphere in reversed(list(self.multiworld.get_spheres())):
+                locs = sorted(loc for loc in sphere if is_valid_candidate(loc))
+                if not locs:
+                    continue
+                self.random.shuffle(locs)
+                candidate = locs[0]
+                swap_location_item(candidate, writ_loc)
+                candidate.locked = True
+                break
 
     def get_item_display(self, loc) -> str:
         if loc.item is None:
